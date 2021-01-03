@@ -1,16 +1,23 @@
 <!--
  * @Author: your name
  * @Date: 2021-01-02 10:59:57
- * @LastEditTime: 2021-01-03 20:23:23
+ * @LastEditTime: 2021-01-03 22:17:42
  * @LastEditors: Please set LastEditors
  * @Description: In User Settings Edit
  * @FilePath: /nest-blog/README.md
 -->
 # 介绍
 
-> 这是一个由nodejs搭建的博客系统,不断完善中...
+> 这是一个由nodejs搭建的博客系统,不断完善中,部分数据库设计借鉴php程序typeecho,在一步一步完善中...
 
-# 技术栈
+## TO DO LIST
+1. 多用户登录注册认证模块(目前是注册的都是管理员,都可以删除)
+2. 标签,分类关系表,多对多关联上文章
+3. 评论系统,这个考虑到底用第三方服务还是什么
+4. DTO数据校验模块(目前的参数都是随意上传的,不做校验)
+5. 前端还没开始写,也在想到底做成什么样子的
+
+## 技术栈
 
 **后端：nestjs + typescript + MongoDB**
 
@@ -65,8 +72,9 @@ $ npm run test:cov
 
 1. @GET query({pageSize=10,pageCurrent=1}  ) 拉取文章列表
 2. @GET /param(_id:string) param 读取文章详情  
-3. @PUT /param(_id:string)   + body(article:Article) <auth>  修改文章详情
-4. @POST body(article:Article) <auth>
+3. @PUT /param(_id:string)   + body(article:Article) [auth] 修改文章详情
+4. @POST body(article:Article) [auth]  创建文章
+5. @Delete /param(_id:string)  [auth]  删除文章
 
 ### 用户模块
 
@@ -74,8 +82,8 @@ $ npm run test:cov
 
 > /user/
 
-1. POST body({name:string,passwd:string}  ) 注册用户
-2. POST param /login body({name:string,passwd:string}  ) 用户登录
+1. POST body({name:string,passwd:string}) 注册用户
+2. POST param /login body({name:string,passwd:string}) 用户登录
 
 # DATABASE DESCRIPTION
 ## 集合
